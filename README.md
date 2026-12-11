@@ -21,6 +21,7 @@
 
 - `[[build]]`: checks `command -v yazi`; on macOS, it runs `brew install yazi` if missing. On Linux, it exits with installation guidance.
 - `[[actions]] open`: reads the triggering pane/workspace's directory from `$HERDR_PLUGIN_CONTEXT_JSON` and opens a split pane via `herdr plugin pane open --placement split --cwd`.
+- `[[actions]] open-horizontal`: same as `open`, but with `--direction down` to split below the current pane instead of to its right.
 - `[[actions]] open-tab`: same, but with `--placement tab` to open in a new tab instead.
 - `[[panes]] explorer`: `exec yazi` inside that pane. That's the whole plugin.
 
