@@ -1,7 +1,7 @@
 # herdr-yazi
 
 ![herdr 0.7+](https://img.shields.io/badge/herdr-0.7%2B-8a2be2)
-![platform: macOS | Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-informational)
+![platform: macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-informational)
 ![zero JS dependencies](https://img.shields.io/badge/deps-zero-brightgreen)
 
 ![herdr-yazi open in a split pane beside Claude Code, showing the Yazi file explorer on the right](assets/hero.jpeg)
@@ -14,23 +14,23 @@
 
 - **Never leave your herdr session.** Browse and preview files without switching to VSCode.
 - **No reimplementation.** Tree navigation, previews, file operations — all real Yazi. If a feature is missing, update Yazi itself.
-- **Install and go.** On macOS, the plugin's `[[build]]` step installs Yazi via Homebrew if it's missing. On Linux, Yazi must already be installed.
+- **Install and go.** On macOS, the plugin's `[[build]]` step installs Yazi via Homebrew if it's missing. On Linux and Windows, Yazi must already be installed.
 - **Opens where you actually are.** The directory of the pane/workspace that triggered the key is read from herdr's context and passed via `--cwd`, so Yazi always opens in the folder you were just working in.
 
 ## What it does
 
-- `[[build]]`: checks `command -v yazi`; on macOS, it runs `brew install yazi` if missing. On Linux, it exits with installation guidance.
-- `[[actions]] open`: reads the triggering pane/workspace's directory from `$HERDR_PLUGIN_CONTEXT_JSON` and opens a split pane via `herdr plugin pane open --placement split --cwd`.
+- `[[build]]`: checks for `yazi` (`command -v` on Unix, `where` on Windows); on macOS, it runs `brew install yazi` if missing. On Linux and Windows, it exits with installation guidance.
+- `[[actions]] open`: reads the triggering pane/workspace's directory from `$HERDR_PLUGIN_CONTEXT_JSON` and opens a split pane via `herdr plugin pane open --placement split --cwd` (`bin/open-pane.js`, cross-platform Node).
 - `[[actions]] open-horizontal`: same as `open`, but with `--direction down` to split below the current pane instead of to its right.
-- `[[actions]] open-tab`: same, but with `--placement tab` to open in a new tab instead, and focuses that tab afterwards (`bin/open-tab.sh`).
-- `[[panes]] explorer`: `exec yazi` inside that pane. That's the whole plugin.
+- `[[actions]] open-tab`: same, but with `--placement tab` to open in a new tab instead, and focuses that tab afterwards.
+- `[[panes]] explorer`: runs `yazi` inside that pane. That's the whole plugin.
 
 Directory resolution order: `$HERDR_EXPLORER_DIR` → `HERDR_PLUGIN_CONTEXT_JSON`'s `focused_pane_cwd`/`workspace_cwd` → current directory.
 
 ## Quick start
 
 ```bash
-# 1. Install (install Yazi first on Linux)
+# 1. Install (install Yazi first on Linux and Windows)
 herdr plugin install speardragon/herdr-yazi
 ```
 
@@ -85,15 +85,11 @@ herdr plugin link /path/to/herdr-yazi   # local dev link (skips the [[build]] st
 herdr plugin action invoke ray.file-explorer.open
 ```
 
-`bin/resolve-dir.sh` is a standalone shell script, testable without herdr:
-
-```bash
-HERDR_PLUGIN_CONTEXT_JSON='{"focused_pane_cwd":"/some/dir"}' bin/resolve-dir.sh
-```
+`bin/open-pane.js` handles directory resolution and pane opening on all platforms.
 
 ## Requirements
 
-macOS + [Homebrew](https://brew.sh/), or Linux with Yazi installed.
+Node.js on `PATH`, plus Yazi: auto-installed via [Homebrew](https://brew.sh/) on macOS, or installed manually on Linux and Windows (herdr plugin support on Windows is preview).
 
 ---
 
