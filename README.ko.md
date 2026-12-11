@@ -22,7 +22,7 @@
 - `[[build]]`: `command -v yazi`로 확인하고, macOS에서만 Yazi가 없으면 `brew install yazi`를 실행한다. Linux에서는 설치 안내와 함께 종료한다.
 - `[[actions]] open`: 트리거된 pane/워크스페이스의 디렉토리를 `$HERDR_PLUGIN_CONTEXT_JSON`에서 읽어 `herdr plugin pane open --placement split --cwd`로 split pane을 연다.
 - `[[actions]] open-horizontal`: `open`과 동일하지만 `--direction down`으로 오른쪽 대신 현재 pane 아래에 split한다.
-- `[[actions]] open-tab`: 위와 동일하지만 `--placement tab`으로 새 탭에 연다.
+- `[[actions]] open-tab`: 위와 동일하지만 `--placement tab`으로 새 탭에 연 다음 그 탭을 focus한다 (`bin/open-tab.sh`).
 - `[[panes]] explorer`: 그 pane 안에서 `exec yazi` — 그게 전부다.
 
 디렉토리 해석 우선순위: `$HERDR_EXPLORER_DIR` → `HERDR_PLUGIN_CONTEXT_JSON`의 `focused_pane_cwd`/`workspace_cwd` → 현재 디렉토리.
